@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>dieder · emerging sounds</title>
+  <meta name="description" content="A daily-updated map of emerging sonic styles in underground music — detected before they go mainstream.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1><a href="/">dieder<span class="accent">/</span>sounds</a></h1>
+    <p class="tagline">emerging sonic clusters, detected before they get big.</p>
+  </header>
+
+  <main id="app">
+    <section id="summary" class="summary" aria-live="polite">
+      <div class="summary-inner">loading trends…</div>
+    </section>
+
+    <section id="clusters" class="clusters" aria-label="trending clusters">
+      <ol id="cluster-list" class="cluster-list"></ol>
+    </section>
+
+    <template id="cluster-template">
+      <li class="cluster-card">
+        <a class="cluster-link" href="#">
+          <div class="cluster-head">
+            <span class="cluster-rank"></span>
+            <h2 class="cluster-descriptor"></h2>
+          </div>
+          <div class="cluster-meta">
+            <span class="cluster-size"></span>
+            <span class="cluster-growth"></span>
+          </div>
+          <div class="cluster-spark" aria-hidden="true"></div>
+          <ul class="cluster-reps"></ul>
+        </a>
+      </li>
+    </template>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      experimental research project · clusters recomputed daily from public listening platforms ·
+      <a href="https://github.com/Jdieder3/Jdieder3.github.io">source</a>
+    </p>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

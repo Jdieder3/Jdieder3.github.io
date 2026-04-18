@@ -1,0 +1,298 @@
+:root {
+  --bg: #0b0c10;
+  --bg-elev: #15171d;
+  --bg-elev-2: #1d2029;
+  --fg: #e8ebf0;
+  --fg-dim: #9097a7;
+  --fg-muted: #5e6374;
+  --accent: #ff5b6b;
+  --accent-2: #6be0c6;
+  --border: #262a34;
+  --good: #6be0c6;
+  --warn: #ffcc66;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  --mono: "SFMono-Regular","Menlo","Monaco","Consolas",monospace;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+.site-header {
+  padding: 48px 24px 32px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.site-header h1 {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.site-header h1 .accent { color: var(--accent); }
+
+.tagline {
+  color: var(--fg-dim);
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.back-link {
+  color: var(--fg-dim);
+  font-family: var(--mono);
+}
+
+main#app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+.summary {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--fg-dim);
+  margin-bottom: 24px;
+}
+
+.summary .warn { color: var(--warn); }
+.summary .good { color: var(--good); }
+
+/* -- cluster list ---------------------------------------------------------- */
+
+.cluster-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.cluster-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.cluster-card:hover {
+  border-color: var(--accent);
+  background: var(--bg-elev-2);
+  transform: translateY(-1px);
+}
+
+.cluster-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "head meta"
+    "spark spark"
+    "reps reps";
+  gap: 10px 24px;
+  padding: 20px;
+  color: inherit;
+}
+
+.cluster-head {
+  grid-area: head;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cluster-rank {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--fg-muted);
+  flex: 0 0 auto;
+}
+
+.cluster-descriptor {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cluster-meta {
+  grid-area: meta;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg-dim);
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.cluster-growth.rising { color: var(--good); }
+.cluster-growth.falling { color: var(--fg-muted); }
+
+.cluster-spark {
+  grid-area: spark;
+  height: 28px;
+}
+
+.cluster-reps {
+  grid-area: reps;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--fg-dim);
+  display: grid;
+  gap: 4px;
+}
+
+.cluster-reps li {
+  font-family: var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cluster-reps .platform {
+  color: var(--fg-muted);
+  text-transform: lowercase;
+  margin-right: 6px;
+}
+
+/* -- detail page ---------------------------------------------------------- */
+
+.detail #descriptor {
+  font-size: 28px;
+  font-weight: 500;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.detail-meta {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--fg-dim);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.detail-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-bottom: 32px;
+}
+
+.panel {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.panel h3 {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+
+.track-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.track-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  padding: 12px 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  align-items: baseline;
+}
+
+.track-list li .track-main {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-list .artist {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.track-list .title {
+  color: var(--fg-dim);
+}
+
+.track-list .platform {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg-muted);
+  text-transform: lowercase;
+}
+
+.site-footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg-muted);
+  border-top: 1px solid var(--border);
+}
+
+.site-footer a { color: var(--fg-dim); }
+
+/* Chart base styles — SVG-only, no deps. */
+svg.chart { display: block; width: 100%; overflow: visible; }
+svg.chart .axis { stroke: var(--border); fill: none; }
+svg.chart text { fill: var(--fg-muted); font-family: var(--mono); font-size: 10px; }
+svg.chart .line { fill: none; stroke: var(--accent-2); stroke-width: 2; }
+svg.chart .area { fill: var(--accent-2); opacity: 0.15; }
+svg.chart .radar-fill { fill: var(--accent); opacity: 0.25; }
+svg.chart .radar-stroke { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+svg.chart .scatter-dot { fill: var(--accent-2); opacity: 0.8; }
+svg.chart .scatter-dot.member { fill: var(--accent); opacity: 1; r: 4; }
+
+@media (max-width: 600px) {
+  .site-header { padding: 32px 20px 20px; }
+  .site-header h1 { font-size: 22px; }
+  main#app { padding: 0 20px 60px; }
+  .cluster-link { grid-template-areas: "head head" "meta meta" "spark spark" "reps reps"; }
+  .cluster-meta { justify-content: flex-start; }
+}

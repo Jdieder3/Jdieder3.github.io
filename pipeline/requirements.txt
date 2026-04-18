@@ -1,0 +1,9 @@
+librosa==0.10.2
+numpy==1.26.4
+scikit-learn==1.5.2
+umap-learn==0.5.6
+hdbscan==0.8.38.post1
+requests==2.32.3
+praw==7.7.1
+yt-dlp==2024.10.7
+feedparser==6.0.11

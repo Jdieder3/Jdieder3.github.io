@@ -1,0 +1,19 @@
+# python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+
+# editor / os
+.DS_Store
+.vscode/
+.idea/
+
+# transient audio files — should never land in the repo
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.opus

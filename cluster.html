@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>cluster · dieder/sounds</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1><a href="/">dieder<span class="accent">/</span>sounds</a></h1>
+    <p class="tagline"><a href="/" class="back-link">← all clusters</a></p>
+  </header>
+
+  <main id="app" class="detail">
+    <section id="detail-head">
+      <h2 id="descriptor">loading…</h2>
+      <div class="detail-meta">
+        <span id="detail-size"></span>
+        <span id="detail-growth"></span>
+        <span id="detail-updated"></span>
+      </div>
+    </section>
+
+    <section class="detail-grid">
+      <div class="panel">
+        <h3>growth</h3>
+        <div id="growth-chart"></div>
+      </div>
+      <div class="panel">
+        <h3>sonic fingerprint</h3>
+        <div id="radar-chart"></div>
+      </div>
+      <div class="panel">
+        <h3>cluster map</h3>
+        <div id="scatter-chart"></div>
+      </div>
+    </section>
+
+    <section class="tracks">
+      <h3>tracks in this cluster</h3>
+      <ul id="track-list" class="track-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      experimental research project · <a href="/">back to clusters</a> ·
+      <a href="https://github.com/Jdieder3/Jdieder3.github.io">source</a>
+    </p>
+  </footer>
+
+  <script type="module" src="/cluster.js"></script>
+</body>
+</html>
